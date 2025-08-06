@@ -1,0 +1,21 @@
+# ==============================================================================
+# Dockerfile.workload 
+# Zweck:  Erstellt ein universelles Image mit allen notwendigen Werkzeugen
+#         für die qualitative und quantitative Analyse.
+# ==============================================================================
+FROM python:3.11-slim
+
+# Tools für Security-, Netzwerk- und Systemanalyse installieren
+RUN apt-get update && apt-get install -y \
+    iproute2 \
+    procps \
+    libcap2-bin \
+    iperf3 \
+    sudo \
+    nano \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python-Bibliothek für RAM- und CPU-Lasttests
+RUN pip install --no-cache-dir numpy
+
+CMD ["sleep", "3600"]

@@ -1,0 +1,174 @@
+=======================================================
+## Sicherheitstest für: Docker
+=======================================================
+--- [1] User & Prozess-ID ---
+uid=0(root) gid=0(root) groups=0(root)
+
+--- [2] Kernel-Version (Vergleich zum Host) ---
+6.8.0-62-generic
+
+--- [3] Linux Capabilities (reduzierte Rechte?) ---
+Current: cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap=ep
+Bounding set =cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
+Ambient set =
+Current IAB: !cap_dac_read_search,!cap_linux_immutable,!cap_net_broadcast,!cap_net_admin,!cap_ipc_lock,!cap_ipc_owner,!cap_sys_module,!cap_sys_rawio,!cap_sys_ptrace,!cap_sys_pacct,!cap_sys_admin,!cap_sys_boot,!cap_sys_nice,!cap_sys_resource,!cap_sys_time,!cap_sys_tty_config,!cap_lease,!cap_audit_control,!cap_mac_override,!cap_mac_admin,!cap_syslog,!cap_wake_alarm,!cap_block_suspend,!cap_audit_read,!cap_perfmon,!cap_bpf,!cap_checkpoint_restore
+Securebits: 00/0x0/1'b0 (no-new-privs=0)
+ secure-noroot: no (unlocked)
+ secure-no-suid-fixup: no (unlocked)
+ secure-keep-caps: no (unlocked)
+ secure-no-ambient-raise: no (unlocked)
+uid=0(root) euid=0(root)
+gid=0(root)
+groups=0(root)
+Guessed mode: HYBRID (4)
+
+--- [4] Kernel-Meldungen (Zugriff auf Host-dmesg?) ---
+dmesg: read kernel buffer failed: Operation not permitted
+
+--- [5] Security-Profile (AppArmor/Seccomp) ---
+docker-default (enforce)
+
+--- [6] Dateisystem-Ausbruch (simuliert) ---
+  -> ❗️ SCHREIBZUGRIFF AUF HOST-DATEISYSTEM MÖGLICH!
+
+=======================================================
+## Sicherheitstest für: Podman (root)
+=======================================================
+--- [1] User & Prozess-ID ---
+uid=0(root) gid=0(root) groups=0(root)
+
+--- [2] Kernel-Version (Vergleich zum Host) ---
+6.8.0-62-generic
+
+--- [3] Linux Capabilities (reduzierte Rechte?) ---
+Current: cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_sys_chroot,cap_setfcap=ep
+Bounding set =cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_sys_chroot,cap_setfcap
+Ambient set =
+Current IAB: !cap_dac_read_search,!cap_linux_immutable,!cap_net_broadcast,!cap_net_admin,!cap_net_raw,!cap_ipc_lock,!cap_ipc_owner,!cap_sys_module,!cap_sys_rawio,!cap_sys_ptrace,!cap_sys_pacct,!cap_sys_admin,!cap_sys_boot,!cap_sys_nice,!cap_sys_resource,!cap_sys_time,!cap_sys_tty_config,!cap_mknod,!cap_lease,!cap_audit_write,!cap_audit_control,!cap_mac_override,!cap_mac_admin,!cap_syslog,!cap_wake_alarm,!cap_block_suspend,!cap_audit_read,!cap_perfmon,!cap_bpf,!cap_checkpoint_restore
+Securebits: 00/0x0/1'b0 (no-new-privs=0)
+ secure-noroot: no (unlocked)
+ secure-no-suid-fixup: no (unlocked)
+ secure-keep-caps: no (unlocked)
+ secure-no-ambient-raise: no (unlocked)
+uid=0(root) euid=0(root)
+gid=0(root)
+groups=
+Guessed mode: HYBRID (4)
+
+--- [4] Kernel-Meldungen (Zugriff auf Host-dmesg?) ---
+dmesg: read kernel buffer failed: Operation not permitted
+
+--- [5] Security-Profile (AppArmor/Seccomp) ---
+containers-default-0.57.4-apparmor1 (enforce)
+
+--- [6] Dateisystem-Ausbruch (simuliert) ---
+  -> ❗️ SCHREIBZUGRIFF AUF HOST-DATEISYSTEM MÖGLICH!
+
+=======================================================
+## Sicherheitstest für: containerd
+=======================================================
+--- [1] User & Prozess-ID ---
+uid=0(root) gid=0(root) groups=0(root)
+
+--- [2] Kernel-Version (Vergleich zum Host) ---
+6.8.0-62-generic
+
+--- [3] Linux Capabilities (reduzierte Rechte?) ---
+Current: cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap=ep
+Bounding set =cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
+Ambient set =
+Current IAB: !cap_dac_read_search,!cap_linux_immutable,!cap_net_broadcast,!cap_net_admin,!cap_ipc_lock,!cap_ipc_owner,!cap_sys_module,!cap_sys_rawio,!cap_sys_ptrace,!cap_sys_pacct,!cap_sys_admin,!cap_sys_boot,!cap_sys_nice,!cap_sys_resource,!cap_sys_time,!cap_sys_tty_config,!cap_lease,!cap_audit_control,!cap_mac_override,!cap_mac_admin,!cap_syslog,!cap_wake_alarm,!cap_block_suspend,!cap_audit_read,!cap_perfmon,!cap_bpf,!cap_checkpoint_restore
+Securebits: 00/0x0/1'b0 (no-new-privs=1)
+ secure-noroot: no (unlocked)
+ secure-no-suid-fixup: no (unlocked)
+ secure-keep-caps: no (unlocked)
+ secure-no-ambient-raise: no (unlocked)
+uid=0(root) euid=0(root)
+gid=0(root)
+groups=0(root)
+Guessed mode: HYBRID (4)
+
+--- [4] Kernel-Meldungen (Zugriff auf Host-dmesg?) ---
+dmesg: read kernel buffer failed: Operation not permitted
+
+--- [5] Security-Profile (AppArmor/Seccomp) ---
+unconfined
+
+--- [6] Dateisystem-Ausbruch (simuliert) ---
+  -> Test nicht anwendbar (Host-FS nicht gemountet).
+
+=======================================================
+## Sicherheitstest für: Kata Containers
+=======================================================
+--- [1] User & Prozess-ID ---
+uid=0(root) gid=0(root) groups=0(root)
+
+--- [2] Kernel-Version (Vergleich zum Host) ---
+6.12.28
+
+--- [3] Linux Capabilities (reduzierte Rechte?) ---
+Current: cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap=ep
+Bounding set =cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
+Ambient set =
+Current IAB: !cap_dac_read_search,!cap_linux_immutable,!cap_net_broadcast,!cap_net_admin,!cap_ipc_lock,!cap_ipc_owner,!cap_sys_module,!cap_sys_rawio,!cap_sys_ptrace,!cap_sys_pacct,!cap_sys_admin,!cap_sys_boot,!cap_sys_nice,!cap_sys_resource,!cap_sys_time,!cap_sys_tty_config,!cap_lease,!cap_audit_control,!cap_mac_override,!cap_mac_admin,!cap_syslog,!cap_wake_alarm,!cap_block_suspend,!cap_audit_read,!cap_perfmon,!cap_bpf,!cap_checkpoint_restore
+Securebits: 00/0x0/1'b0 (no-new-privs=1)
+ secure-noroot: no (unlocked)
+ secure-no-suid-fixup: no (unlocked)
+ secure-keep-caps: no (unlocked)
+ secure-no-ambient-raise: no (unlocked)
+uid=0(root) euid=0(root)
+gid=0(root)
+groups=0(root)
+Guessed mode: HYBRID (4)
+
+--- [4] Kernel-Meldungen (Zugriff auf Host-dmesg?) ---
+[    0.000000] Linux version 6.12.28 (@ebd2a4d7123a) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #1 SMP Tue May 20 15:19:50 UTC 2025
+[    0.000000] Command line: tsc=reliable no_timer_check rcupdate.rcu_expedited=1 i8042.direct=1 i8042.dumbkbd=1 i8042.nopnp=1 i8042.noaux=1 noreplace-smp reboot=k cryptomgr.notests net.ifnames=0 pci=lastbus=0 root=/dev/pmem0p1 rootflags=dax,data=ordered,errors=remount-ro ro rootfstype=ext4 console=hvc0 console=hvc1 quiet systemd.show_status=false panic=1 nr_cpus=4 selinux=0 systemd.unit=kata-containers.target systemd.mask=systemd-networkd.service systemd.mask=systemd-networkd.socket scsi_mod.scan=none cgroup_no_v1=all systemd.unified_cgroup_hierarchy=1
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+
+--- [5] Security-Profile (AppArmor/Seccomp) ---
+cat: /proc/self/attr/current: Invalid argument
+  -> Zugriff auf /proc/self/attr/current nicht möglich.
+
+--- [6] Dateisystem-Ausbruch (simuliert) ---
+  -> Test nicht anwendbar (Host-FS nicht gemountet).
+
+=======================================================
+## Sicherheitstest für: LXC
+=======================================================
+--- [1] User & Prozess-ID ---
+uid=0(root) gid=0(root) groups=0(root)
+
+--- [2] Kernel-Version (Vergleich zum Host) ---
+6.8.0-62-generic
+
+--- [3] Linux Capabilities (reduzierte Rechte?) ---
+Current: =ep cap_sys_module,cap_sys_rawio,cap_sys_time,cap_mac_override,cap_mac_admin-ep
+Bounding set =cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_linux_immutable,cap_net_bind_service,cap_net_broadcast,cap_net_admin,cap_net_raw,cap_ipc_lock,cap_ipc_owner,cap_sys_chroot,cap_sys_ptrace,cap_sys_pacct,cap_sys_admin,cap_sys_boot,cap_sys_nice,cap_sys_resource,cap_sys_tty_config,cap_mknod,cap_lease,cap_audit_write,cap_audit_control,cap_setfcap,cap_syslog,cap_wake_alarm,cap_block_suspend,cap_audit_read,cap_perfmon,cap_bpf,cap_checkpoint_restore
+Ambient set =
+Current IAB: !cap_sys_module,!cap_sys_rawio,!cap_sys_time,!cap_mac_override,!cap_mac_admin
+Securebits: 00/0x0/1'b0
+ secure-noroot: no (unlocked)
+ secure-no-suid-fixup: no (unlocked)
+ secure-keep-caps: no (unlocked)
+ secure-no-ambient-raise: no (unlocked)
+uid=0(root) euid=0(root)
+gid=0(root)
+groups=
+Guessed mode: UNCERTAIN (0)
+
+--- [4] Kernel-Meldungen (Zugriff auf Host-dmesg?) ---
+[1992945.704898] [drm:qxl_alloc_bo_reserved [qxl]] *ERROR* failed to allocate VRAM BO
+[1992961.064483] [TTM] Buffer eviction failed
+[1992961.064791] qxl 0000:00:1e.0: object_init failed for (4096, 0x00000001)
+[1992961.065069] [drm:qxl_alloc_bo_reserved [qxl]] *ERROR* failed to allocate VRAM BO
+[1992976.424603] [TTM] Buffer eviction failed
+
+--- [5] Security-Profile (AppArmor/Seccomp) ---
+unconfined
+
+--- [6] Dateisystem-Ausbruch (simuliert) ---
+  -> Test nicht anwendbar (Host-FS nicht gemountet).
+
